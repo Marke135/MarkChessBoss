@@ -1,0 +1,1 @@
+rustc-1.97 --edition 2021 -C opt-level=3 -C lto -C codegen-units=1 -C panic=abort -C strip=symbols --crate-type cdylib --target wasm32-unknown-unknown -C target-feature=+simd128 engine_core.rs -o core.wasm

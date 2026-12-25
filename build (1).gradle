@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.markchess.bot'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.markchess.bot'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // fixed key, so a new build installs over the old one and keeps the saved data
+    signingConfigs { debug { storeFile file('../debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
+    compileOptions { encoding 'UTF-8' }
+    sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs'] } }
+}
